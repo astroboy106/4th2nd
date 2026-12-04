@@ -910,9 +910,9 @@ const col=new Float32Array(N*3);items.forEach((it,i)=>col.set(PAL[it.ch],i*3));c
 geo.setAttribute('ic',new T3.InstancedBufferAttribute(col,3));
 const mat=new T3.ShaderMaterial({vertexShader:`attribute vec3 ic;attribute float dk;varying float vD;varying vec3 vN;varying vec3 vC;
  void main(){vN=normalize(normalMatrix*mat3(instanceMatrix)*normal);vC=ic;vD=dk;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
- fragmentShader:`varying float vD;varying vec3 vN;varying vec3 vC;
- void main(){vec3 n=normalize(vN);vec3 L=normalize(vec3(-.45,.75,.85));float d=max(dot(n,L),0.),hm=.5+.5*n.y;
-  vec3 c=vC*(.14+.22*hm+.95*d);if(vD>.5){gl_FragColor=vec4(pow(c/.912,vec3(1./2.2)),1.);return;}vec3 h=normalize(L+vec3(0.,0.,1.));c+=pow(max(dot(n,h),0.),48.)*.22;
+ uniforms:{res:{value:new T3.Vector2(1,1)}},fragmentShader:`uniform vec2 res;varying float vD;varying vec3 vN;varying vec3 vC;
+ void main(){vec3 n=normalize(vN);vec3 L=normalize(vec3(-.45,.75,.85));float d=max(dot(n,L),0.),hm=.5+.5*n.y,d0=d;
+  vec3 c=vC*(.14+.22*hm+.95*d);if(vD>.5){vec2 q=gl_FragCoord.xy/res;q.y=1.-q.y;float d=length(vec2((q.x-.62)/.55,(q.y-.36)/.6));float a=.05*max(0.,1.-d/.7);vec3 bg=mix(vec3(7.,19.,13.)/255.,vec3(230.,228.,230.)/255.,a);gl_FragColor=vec4(bg*((.14+.22*hm+.95*d0)/.912),1.);return;}vec3 h=normalize(L+vec3(0.,0.,1.));c+=pow(max(dot(n,h),0.),48.)*.22;
   c+=vec3(.62,.78,1.)*pow(max(dot(n,normalize(vec3(.85,-.35,-.2))),0.),2.)*.18;gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}`});
 const mesh=new T3.InstancedMesh(geo,mat,N);mesh.frustumCulled=false;
 const wire={setMatrixAt(){},instanceMatrix:{}};
@@ -942,7 +942,7 @@ const flip=(i,now)=>{const it=items[i];if(!it||it.f||(now-t0)/1000<it.t0+it.dur)
 let W=1,H=1,box={x:0,y:0,w:0,h:0};
 const place=(W,H)=>W<760?{fw:.86,fh:.3,ox:0,oy:.25}:{fw:.54,fh:.5,ox:.13,oy:.13};
 let VH=1;const setFov=f=>{const th=Math.tan(f/2*Math.PI/180);cam.fov=f;cam.position.set(0,0,VH/(2*th));cam.lookAt(0,0,0);cam.updateProjectionMatrix()};
-const fit=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;RD.setSize(W,H,false);const asp=W/H,pl=place(W,H);
+const fit=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;RD.setSize(W,H,false);RD.getDrawingBufferSize(mat.uniforms.res.value);const asp=W/H,pl=place(W,H);
  const gs=Math.min(pl.fw*W/C,pl.fh*H/R),vh=.1*H/gs,vw=vh*asp;VH=vh;
  cam.aspect=asp;setFov(cam.fov);grp.position.set(pl.ox*vw,pl.oy*vh,0);
  box={x:W/2+pl.ox*W-C*gs/2,y:H/2-pl.oy*H-R*gs/2,w:C*gs,h:R*gs}};
