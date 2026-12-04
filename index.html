@@ -402,16 +402,14 @@ html{scroll-behavior:auto}
   <div class="wrap fd">
     <div>
       <div class="lbl rv" style="margin-bottom:28px" data-en="&lt;span class=&quot;sq w&quot;&gt;&lt;/span&gt;People"><span class="sq w"></span>People</div>
-      <div class="team t1">
-        <button class="rv" data-p="lee" data-en="&lt;b&gt;Lee Jeon-Hyoung&lt;/b&gt;&lt;span&gt;Creative Director · Creator of &#x27;GAUNTLET&#x27; and &#x27;Eco Robot&#x27;&lt;/span&gt;&lt;em&gt;View profile&lt;/em&gt;"><b>이전형</b><span>크리에이티브 디렉터 · '건틀렛', '에코로봇' 원작</span><em>프로필 보기</em></button>
-      </div>
-      <div class="stair" style="margin:28px 0 32px" id="stair">
+      <div class="stair" style="margin-top:0" id="stair">
         <div class="step" style="--n:1"><div class="b">1996</div><span data-en="Founded EON Digital Films">EON Digital Films 설립</span></div>
         <div class="step" style="--n:2"><div class="b">2008</div><span data-en="Founded 4th CREATIVE PARTY">4th CREATIVE PARTY 설립</span></div>
         <div class="step" style="--n:3"><div class="b">2018</div><span data-en="&#x27;Okja&#x27;, Oscars VFX Bake-off 10">'옥자', 오스카 시각효과 Bake-off 10</span></div>
         <div class="step" style="--n:4"><div class="b">2019</div><span data-en="First Korean member of the Academy Visual Effects Branch">한국인 최초 아카데미 시각효과 부문 정회원</span></div>
       </div>
-      <div class="team t2">
+      <div class="team">
+        <button class="rv" data-p="lee" data-en="&lt;b&gt;Lee Jeon-Hyoung&lt;/b&gt;&lt;span&gt;Creative Director · Creator of &#x27;GAUNTLET&#x27; and &#x27;Eco Robot&#x27;&lt;/span&gt;&lt;em&gt;View profile&lt;/em&gt;"><b>이전형</b><span>크리에이티브 디렉터 · '건틀렛', '에코로봇' 원작</span><em>프로필 보기</em></button>
         <button class="rv" style="--d:.08s" data-p="han" data-en="&lt;b&gt;Han Se-jin&lt;/b&gt;&lt;span&gt;Director · &#x27;Coney Circus&#x27;&lt;/span&gt;&lt;em&gt;View profile&lt;/em&gt;"><b>한세진</b><span>감독 · '코니서커스'</span><em>프로필 보기</em></button>
         <button class="rv" style="--d:.16s" data-p="hjl" data-en="&lt;b&gt;Lee Hyun-jung&lt;/b&gt;&lt;span&gt;Creator of &#x27;Fantastic Ani&#x27;&lt;/span&gt;&lt;em&gt;View profile&lt;/em&gt;"><b>이현중</b><span>'환상의 애니' 원작</span><em>프로필 보기</em></button>
       </div>
@@ -767,7 +765,7 @@ const awR=()=>{$('awards').innerHTML=(LANG==='en'?AEN:awards).map(a=>'<li class=
   const from=ul.offsetHeight;ul.style.height=from+'px';void ul.offsetHeight;ul.style.height=(o?ul.scrollHeight:ch())+'px';
   if(o)ul.addEventListener('transitionend',function e(ev){if(ev.target!==ul)return;ul.removeEventListener('transitionend',e);if(op)ul.style.height='auto'})};
  set(false,false);L10N.push(()=>setTimeout(()=>{lab();if(!op)set(false,false)},0));
- bt.addEventListener('click',()=>{const closing=op,nm=document.querySelector('#founder .team'),d=closing?ul.offsetHeight-ch():0;
+ bt.addEventListener('click',()=>{const closing=op,nm=document.querySelector('#founder .lbl'),d=closing?ul.offsetHeight-ch():0;
   set(!op,!RM);
   if(closing&&nm){const nav=document.querySelector('.nav'),nh=nav?nav.getBoundingClientRect().bottom:0;
    const top=nm.getBoundingClientRect().top+scrollY-d-nh-12;scrollTo({top:Math.max(0,top),behavior:RM?'auto':'smooth'})}});
