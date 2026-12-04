@@ -603,7 +603,7 @@ function addField(cv,rows,o){const F=Field(cv,rows,o);fio.observe(cv);
 /* ---------- build ---------- */
 const heroF={cv:$('heroCv')};
 document.querySelectorAll('canvas[data-num]').forEach(c=>addField(c,numRows(c.dataset.num),{replay:1,spread:2.2,a:.7,idle:2600,place:()=>({fw:.96,fh:.92,ox:0,oy:0})}));
-$('rail').innerHTML=ips.map((p,i)=>'<article class="card rv" style="--d:'+(i*.06)+'s"><div class="ipc"><span class="st'+(p.on?'':' off')+'"><span class="sq"></span>'+esc(p.st)+'</span><canvas data-k="'+p.k+'" aria-hidden="true"></canvas></div><div class="cb"><span class="cr">'+esc(p.cr)+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p></div></article>').join('');
+$('rail').innerHTML=ips.map((p,i)=>'<article class="card rv" style="--d:'+(i*.06)+'s"><div class="ipc"><span class="st off"><span class="sq"></span>'+esc(p.st)+'</span><canvas data-k="'+p.k+'" aria-hidden="true"></canvas></div><div class="cb"><span class="cr">'+esc(p.cr)+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p></div></article>').join('');
 {const cards=[...$('rail').children],VID={connie:'coney',anne:'ani',thelma:'thelma',eco:'eco',gaunt:'gauntlet'},vd=$('vd'),vv=$('vv'),btns=[];
  const close=()=>{vd.classList.remove('on');vd.setAttribute('aria-hidden','true');vv.pause();setTimeout(()=>{if(!vd.classList.contains('on')){vv.removeAttribute('src');vv.load();delete vv.dataset.v}},300)};
  ips.forEach((p,i)=>{const v=VID[p.k];if(!v)return;const vb=document.createElement('button');vb.className='vbtn';vb.innerHTML='<i></i>';cards[i].querySelector('.cb').appendChild(vb);btns.push(vb);
