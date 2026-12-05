@@ -343,10 +343,10 @@ html{scroll-behavior:auto}
     <div class="head">
       <div class="lbl rv" data-en="&lt;span class=&quot;sq w&quot;&gt;&lt;/span&gt;Filmography"><span class="sq w"></span>Filmography</div>
       <h2 class="rv" data-en="One film per block. &lt;span class=&quot;m&quot;&gt;Turning through 190+.&lt;/span&gt;">한 블록에 한 편. <span class="m">190편 이상을 돌려 봅니다.</span></h2>
-      <p class="lead rv" data-en="Blocks turn slowly to reveal the films we worked on. Yellow faces mark VFX award winners.">블록이 천천히 돌며 참여 작품을 보여 줍니다. 노란 면은 시각효과 수상작입니다.</p>
+      <p class="lead rv" data-en="Blocks turn slowly to reveal the films we worked on. Yellow faces mark award winners.">블록이 천천히 돌며 참여 작품을 보여 줍니다. 노란 면은 수상작입니다.</p>
     </div>
     <div class="wall" id="wall" aria-label="주요 참여작"></div>
-    <div class="wnote" data-en="&lt;span&gt;&lt;span class=&quot;sq&quot;&gt;&lt;/span&gt;VFX award winner&lt;/span&gt;"><span><span class="sq"></span>시각효과 수상작</span></div>
+    <div class="wnote" data-en="&lt;span&gt;&lt;span class=&quot;sq&quot;&gt;&lt;/span&gt;Award winner&lt;/span&gt;"><span><span class="sq"></span>수상작</span></div>
   </div>
 </section>
 
@@ -451,17 +451,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- data ---------- */
-const films=[[2023,'서울의 봄'],[2022,'헤어질 결심'],[2022,'음양사'],[2020,'남산의 부장들'],[2020,'반도'],[2019,'완벽한 타인'],[2019,'백두산'],[2019,'천문: 하늘에 묻는다'],
-[2018,'7년의 밤'],[2018,'고검기담'],[2018,'삼체'],[2017,'옥자'],[2017,'더킹'],[2017,'불한당'],[2017,'VIP'],[2017,'삼생삼세십리도화'],[2016,'아가씨'],[2016,'럭키'],[2016,'아수라'],[2016,'덕혜옹주'],
-[2015,'대호'],[2015,'암살'],[2015,'베테랑'],[2015,'뷰티 인사이드'],[2014,'군도'],[2014,'타짜2'],[2014,'우는 남자'],[2013,'베를린'],[2013,'스토커'],[2013,'은밀하게 위대하게'],[2013,'감기'],[2013,'설국열차'],[2013,'화이'],
+const films=[[2023,'서울의 봄'],[2022,'헤어질 결심'],[2022,'음양사'],[2020,'남산의 부장들'],[2020,'반도'],[2019,'완벽한 타인'],[2019,'백두산'],[2019,'천문: 하늘에 묻는다'],[2019,'블레이드앤소울2','c'],
+[2018,'7년의 밤'],[2018,'고검기담'],[2018,'삼체'],[2018,'건틀렛','a'],[2017,'옥자'],[2017,'더킹'],[2017,'불한당'],[2017,'VIP'],[2017,'삼생삼세십리도화'],[2016,'아가씨'],[2016,'럭키'],[2016,'아수라'],[2016,'덕혜옹주'],
+[2015,'대호'],[2015,'암살'],[2015,'베테랑'],[2015,'뷰티 인사이드'],[2014,'군도'],[2014,'타짜2'],[2014,'우는 남자'],[2013,'베를린'],[2013,'스토커'],[2013,'은밀하게 위대하게'],[2013,'감기'],[2013,'설국열차'],[2013,'화이'],[2012,'로봇트레인','a'],[2012,'신들의 섬 제주'],
 [2010,'적인걸'],[2009,'박쥐'],[2009,'마더'],[2009,'전우치'],[2006,'괴물'],[2006,'사이보그지만 괜찮아'],[2005,'친절한 금자씨'],[2005,'남극일기'],[2003,'올드보이'],[2001,'무사'],[2000,'플란다스의 개']];
 let LANG='ko';try{if(localStorage.getItem('4cp-lang')==='en')LANG='en'}catch(e){}
 const L10N=[];
-const FEN={"서울의 봄": "12.12: The Day", "헤어질 결심": "Decision to Leave", "음양사": "The Yin-Yang Master", "남산의 부장들": "The Man Standing Next", "반도": "Peninsula", "완벽한 타인": "Intimate Strangers", "백두산": "Ashfall", "천문: 하늘에 묻는다": "Forbidden Dream", "7년의 밤": "Seven Years of Night", "고검기담": "Gu Jian Qi Tan", "삼체": "The Three-Body Problem", "옥자": "Okja", "더킹": "The King", "불한당": "The Merciless", "VIP": "V.I.P.", "삼생삼세십리도화": "Once Upon a Time", "아가씨": "The Handmaiden", "럭키": "Luck-Key", "아수라": "Asura: The City of Madness", "덕혜옹주": "The Last Princess", "대호": "The Tiger", "암살": "Assassination", "베테랑": "Veteran", "뷰티 인사이드": "The Beauty Inside", "군도": "Kundo: Age of the Rampant", "타짜2": "Tazza: The Hidden Card", "우는 남자": "No Tears for the Dead", "베를린": "The Berlin File", "스토커": "Stoker", "은밀하게 위대하게": "Secretly, Greatly", "감기": "The Flu", "설국열차": "Snowpiercer", "화이": "Hwayi: A Monster Boy", "적인걸": "Detective Dee", "박쥐": "Thirst", "마더": "Mother", "전우치": "Woochi", "괴물": "The Host", "사이보그지만 괜찮아": "I'm a Cyborg, But That's OK", "친절한 금자씨": "Lady Vengeance", "남극일기": "Antarctic Journal", "올드보이": "Oldboy", "무사": "Musa", "플란다스의 개": "Barking Dogs Never Bite"};const tt=k=>LANG==='en'&&FEN[k]?FEN[k]:k;
+const FEN={"블레이드앤소울2": "Blade & Soul 2", "건틀렛": "GAUNTLET", "로봇트레인": "Robot Trains", "신들의 섬 제주": "Jeju, Island of the Gods", "서울의 봄": "12.12: The Day", "헤어질 결심": "Decision to Leave", "음양사": "The Yin-Yang Master", "남산의 부장들": "The Man Standing Next", "반도": "Peninsula", "완벽한 타인": "Intimate Strangers", "백두산": "Ashfall", "천문: 하늘에 묻는다": "Forbidden Dream", "7년의 밤": "Seven Years of Night", "고검기담": "Gu Jian Qi Tan", "삼체": "The Three-Body Problem", "옥자": "Okja", "더킹": "The King", "불한당": "The Merciless", "VIP": "V.I.P.", "삼생삼세십리도화": "Once Upon a Time", "아가씨": "The Handmaiden", "럭키": "Luck-Key", "아수라": "Asura: The City of Madness", "덕혜옹주": "The Last Princess", "대호": "The Tiger", "암살": "Assassination", "베테랑": "Veteran", "뷰티 인사이드": "The Beauty Inside", "군도": "Kundo: Age of the Rampant", "타짜2": "Tazza: The Hidden Card", "우는 남자": "No Tears for the Dead", "베를린": "The Berlin File", "스토커": "Stoker", "은밀하게 위대하게": "Secretly, Greatly", "감기": "The Flu", "설국열차": "Snowpiercer", "화이": "Hwayi: A Monster Boy", "적인걸": "Detective Dee", "박쥐": "Thirst", "마더": "Mother", "전우치": "Woochi", "괴물": "The Host", "사이보그지만 괜찮아": "I'm a Cyborg, But That's OK", "친절한 금자씨": "Lady Vengeance", "남극일기": "Antarctic Journal", "올드보이": "Oldboy", "무사": "Musa", "플란다스의 개": "Barking Dogs Never Bite"};const tt=k=>LANG==='en'&&FEN[k]?FEN[k]:k;
 const AEN=[["2018", "90th Academy Awards, VFX Bake-off 10", "Okja", 1], ["2019", "AEAF Awards Bronze", "Blade & Soul 2"], ["2018", "ASIA-EU Cartoon Connection Best Movie", "GAUNTLET"], ["2017", "SIGGRAPH Asia Computer Animation Festival, Official Selection", "The Tiger"], ["2016", "Grand Bell Awards Best VFX · Chunsa Film Art Awards Best Technical Achievement", "The Tiger"], ["2012", "Minister of Culture, Sports and Tourism Award", "Jeju, Island of the Gods"], ["2012", "Korea Content Award Best VFX", "Robot Trains"], ["2010", "Golden Horse Awards Best Visual Effects", "Detective Dee"], ["2010", "Asian Film Awards Best Visual Effects", "Thirst"], ["2010", "Yeosu International SFX Congress, Best Visual Effects", "Woochi"], ["2007", "Málaga Fantastic Film Festival, Best Visual Effects", "I'm a Cyborg, But That's OK"], ["2006", "Grand Bell Awards · Blue Dragon Film Awards Best VFX", "The Host"]];
 const IPEN=[{"t": "Coney Circus", "st": "In production", "cr": "Directed by Han Se-jin", "d": "Over 40% complete. Targeting completion in late 2027."}, {"t": "Fantastic Ani", "st": "Pre-production", "cr": "Original by Lee Hyun-jung", "d": "Script and storyboard complete. Main production starts in 2027, targeting late 2027."}, {"t": "THELMA", "st": "In development", "cr": "Original by Park Chan-wook · Adapted by Lee Jeon-Hyoung", "d": "An animated adaptation of Park Chan-wook's original story."}, {"t": "Eco Robot", "st": "Pre-production", "cr": "Original by Lee Jeon-Hyoung", "d": "Script and concept complete, promo film produced. Targeting mid-2028."}, {"t": "GAUNTLET", "st": "In development", "cr": "Original by Lee Jeon-Hyoung", "d": "Winner, Best Movie at ASIA-EU Cartoon Connection 2018."}];
 const PEN={"lee": {"role": "Creative Director", "name": "Lee Jeon-Hyoung", "aff": ["CEO, 4th CREATIVE PARTY", "VFX Supervisor", "Kyung Hee University (Industrial Design), Kyunggi High School"], "list": [["2019", "Member, Academy of Motion Picture Arts and Sciences"], ["2018", "90th Academy Awards, Visual Effects Top 10"], ["2010", "4th Asian Film Awards, Best Visual Effects"], ["2007", "10th Málaga International Fantastic Film Festival, Special Effects Award"]]}, "han": {"role": "Director, Producer", "name": "Han Se-jin", "aff": ["Former CEO, Circus Image Works · 24 years in animation", "Visual Design, Kyung Hee Univ. · MA/PhD Video Interaction, Hongik Univ."], "list": [["2025", "Planned the animation 'Coney Circus'"], ["2024", "Storyboards for the theatrical animation 'The Trap'"], ["2023", "Produced the animation 'After School War'"], ["2022", "Corporate animation and multi-screen films for Samsung Care+, Hyundai Hydrogen Wave, Hyundai PBV and SSG Jrilla"]]}, "hjl": {"role": "Director", "name": "Lee Hyun-jung", "aff": ["Animation director and webtoon artist", "Dept. of Cartoon & Animation, Sejong University"], "list": [["2024", "Finalist, 'Today's Our Comics' · Golden Bridge Award (Grand Prize), 7th Busan Global Webtoon Awards"], ["2022", "Writer and artist, webtoon 'Fantastic Ani'"], ["2021", "Artist, webtoon 'Plus Minus Zero'"], ["2019", "Short animation 'Gugu', competition selection at the Stuttgart International Festival, Germany"]]}};
-const won=new Set(['괴물','사이보그지만 괜찮아','박쥐','전우치','적인걸','대호','옥자']);
+const won=new Set(['건틀렛','로봇트레인','블레이드앤소울2','신들의 섬 제주','괴물','사이보그지만 괜찮아','박쥐','전우치','적인걸','대호','옥자']);
 const ips=[
  {t:'코니서커스',st:'제작 중',on:1,cr:'감독 한세진',d:'진행률 40% 이상. 2027년 하반기 완성 목표.',k:'connie'},
  {t:'환상의 애니',st:'본편 준비',cr:'원작 이현중',d:'시나리오와 스토리보드 완료. 2027년 본편 착수, 하반기 완성 목표.',k:'anne'},
@@ -655,7 +655,8 @@ let rt,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw
 /* film wall */
 const wall=$('wall'),CELLS=30,nf=films.length;let ptr=0;
 const pick=()=>{const fm=films[ptr%nf];ptr+=7;return fm};
-const fill=(el,fm,ci,nx)=>{el.className='fc '+(won.has(fm[1])?'o':['d','l','d','b'][ci%4])+(nx?' nx':'');el._fm=fm;el._ci=ci;el.innerHTML='<small>'+fm[0]+'</small><b>'+esc(tt(fm[1]))+'</b>'};
+const ftag=fm=>fm[0]+(fm[2]?' · '+(LANG==='en'?{a:'Animation',c:'Cinematic'}:{a:'애니메이션',c:'시네마틱'})[fm[2]]:'');
+const fill=(el,fm,ci,nx)=>{el.className='fc '+(won.has(fm[1])?'o':['d','l','d','b'][ci%4])+(nx?' nx':'');el._fm=fm;el._ci=ci;el.innerHTML='<small>'+esc(ftag(fm))+'</small><b>'+esc(tt(fm[1]))+'</b>'};
 wall.innerHTML=Array.from({length:CELLS},()=>'<div class="cell"><div class="pr"><div class="fc"></div><div class="fc nx"></div></div></div>').join('');
 const cells=[...wall.querySelectorAll('.cell')].map((el,i)=>{const pr=el.firstChild,[fa,fb]=pr.children;fill(fa,pick(),i);fa.style.transform='translateZ(0)';return{el,pr,fa,fb,i,n:i,busy:false}});
 L10N.push(()=>cells.forEach(c=>{if(c.fa._fm)fill(c.fa,c.fa._fm,c.fa._ci)}));
@@ -692,7 +693,7 @@ const W3=(()=>{if(!window.THREE)return null;const T3=THREE;
  function drawCell(cn,w,h,fm,cls,c){const cs=COL[cls]||COL.d,g=cn.c.getContext('2d');cn.c.width=Math.round(w*DPR);cn.c.height=Math.round(h*DPR);g.setTransform(DPR,0,0,DPR,0,0);
   g.fillStyle=cs[0];g.fillRect(0,0,w,h);if(cs[2]){g.strokeStyle=cs[2];g.lineWidth=1;g.strokeRect(.5,.5,w-1,h-1)}
   const sm=c.fa.querySelector('small'),bb=c.fa.querySelector('b'),fs1=sm?parseFloat(getComputedStyle(sm).fontSize):11,fs2=bb?parseFloat(getComputedStyle(bb).fontSize):15;
-  g.fillStyle=cs[1];g.textBaseline='top';g.globalAlpha=.55;g.font='400 '+fs1+'px '+ff();g.fillText(String(fm[0]),12,10);g.globalAlpha=1;
+  g.fillStyle=cs[1];g.textBaseline='top';g.globalAlpha=.55;g.font='400 '+fs1+'px '+ff();g.fillText(ftag(fm),12,10);g.globalAlpha=1;
   g.font='400 '+fs2+'px '+ff();const L=wrap(g,tt(fm[1]),w-24,2),lh=fs2*1.25;g.textBaseline='bottom';L.forEach((s,i)=>g.fillText(s,12,h-10-(L.length-1-i)*lh));cn.t.needsUpdate=true}
  const cls=el=>(el.className.split(' ')[1]||'d');
  let CW=1,CH=1,cvR=null;const P=cells.map(c=>{const piv=new T3.Group(),A=mkCan(),B=mkCan(),ma=new T3.Mesh(PG,MT(A.t)),mb=new T3.Mesh(PG,MT(B.t));mb.visible=false;piv.add(ma,mb);S.add(piv);return{c,piv,A,B,ma,mb,w:0,h:0,x:0,y:0}});
@@ -720,7 +721,7 @@ const W3=(()=>{if(!window.THREE)return null;const T3=THREE;
  function drawDetail(cn,w,h,fm,sc=1){const g=cn.c.getContext('2d');cn.c.width=Math.round(w*DPR);cn.c.height=Math.round(h*DPR);g.setTransform(DPR,0,0,DPR,0,0);
   const en=LANG==='en',A=en?AEN:awards,list=AWK.filter(([f])=>f===fm[1]).map(([,i])=>A[i]),pad=Math.max(14,Math.min(26,w*.06))*sc,F=ff(),z=v=>v*sc;
   g.fillStyle='#ffbf24';g.fillRect(0,0,w,h);g.fillStyle='#0c1d15';g.textBaseline='top';
-  g.globalAlpha=.6;g.font='400 '+z(13)+'px '+F;g.fillText(String(fm[0])+'  ·  '+(en?'VFX award winner':'시각효과 수상작'),pad,pad);g.globalAlpha=1;
+  g.globalAlpha=.6;g.font='400 '+z(13)+'px '+F;g.fillText(ftag(fm)+'  ·  '+(en?'Award winner':'수상작'),pad,pad);g.globalAlpha=1;
   const ts=Math.min(34,Math.max(20,w*.075))*sc;g.font='400 '+ts+'px '+F;const TL=wrap(g,tt(fm[1]),w-pad*2,2);TL.forEach((s,i)=>g.fillText(s,pad,pad+z(22)+i*ts*1.15));
   let y=pad+z(22)+TL.length*ts*1.15+z(12);g.fillRect(pad,y,w-pad*2,1);y+=z(12);
   list.forEach(a=>{g.globalAlpha=.6;g.font='400 '+z(13)+'px '+F;g.fillText(a[0],pad,y);g.globalAlpha=1;g.font='400 '+z(15)+'px '+F;
