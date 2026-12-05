@@ -661,7 +661,7 @@ const WF=films.filter(f=>won.has(f[1]));let wp=0;
 const efm=o=>o.busy&&o.fb._fm?o.fb._fm:o.fa._fm;
 const visW=x=>cells.filter(o=>o!==x&&o.el.offsetParent&&efm(o)&&won.has(efm(o)[1]));
 const pickW=ex=>{const on=new Set(ex.map(o=>efm(o)[1]));for(let k=0;k<WF.length;k++){const f=WF[(wp+k)%WF.length];if(!on.has(f[1])){wp=(wp+k+1)%WF.length;return f}}return WF[wp++%WF.length]};
-const pickFor=c=>{const v=visW(c);return v.length<2?pickW(v):pick()};
+const pickFor=c=>{const v=visW(c),ex=c.fa._fm?v.concat([c]):v,mine=c.fa._fm&&won.has(c.fa._fm[1]);if(v.length<2||(v.length===2&&!mine&&Math.random()<.5))return pickW(ex);let f=pick();for(let k=0;k<4&&won.has(f[1])&&v.length>=3;k++)f=pick();return f};
 {const vis=cells.filter(o=>o.el.offsetParent);let v=visW(null);for(const o of vis){if(v.length>=2)break;if(!won.has(o.fa._fm[1])){fill(o.fa,pickW(v),o.i);v=visW(null)}}}
 L10N.push(()=>cells.forEach(c=>{if(c.fa._fm)fill(c.fa,c.fa._fm,c.fa._ci)}));
 const PLACE=['rotateX(90deg)','rotateX(-90deg)','rotateY(90deg)','rotateY(-90deg)'],TO=['rotateX(-90deg)','rotateX(90deg)','rotateY(-90deg)','rotateY(90deg)'];
