@@ -652,7 +652,7 @@ let rt,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw
 /* film wall */
 const wall=$('wall'),CELLS=30,nf=films.length;let ptr=0;
 const pick=()=>{const fm=films[ptr%nf];ptr+=7;return fm};
-const ftag=fm=>{const t=fm[2]?(LANG==='en'?{a:'Animation',c:'Cinematic',3:'3D film',m:'Music video',s:'Series'}:{a:'애니메이션',c:'시네마틱',3:'3D 영화',m:'뮤직비디오',s:'시리즈'})[fm[2]]:'';return fm[0]?fm[0]+(t?' · '+t:''):t};
+const ftag=fm=>{const t=(LANG==='en'?{f:'Film',a:'Animation',c:'Cinematic',3:'3D film',m:'Music video',s:'Series'}:{f:'영화',a:'애니메이션',c:'시네마틱',3:'3D 영화',m:'뮤직비디오',s:'시리즈'})[fm[2]||'f'];return fm[0]?fm[0]+(t?' · '+t:''):t};
 const fill=(el,fm,ci,nx)=>{el.className='fc '+(won.has(fm[1])?'o':['d','l','d','b'][ci%4])+(nx?' nx':'');el._fm=fm;el._ci=ci;el.innerHTML='<small>'+esc(ftag(fm))+'</small><b>'+esc(tt(fm[1]))+'</b>'};
 wall.innerHTML=Array.from({length:CELLS},()=>'<div class="cell"><div class="pr"><div class="fc"></div><div class="fc nx"></div></div></div>').join('');
 const cells=[...wall.querySelectorAll('.cell')].map((el,i)=>{const pr=el.firstChild,[fa,fb]=pr.children;fill(fa,pick(),i);fa.style.transform='translateZ(0)';return{el,pr,fa,fb,i,n:i,busy:false}});
