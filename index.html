@@ -722,6 +722,7 @@ const W3=(()=>{if(!window.THREE)return null;const T3=THREE;
    p.piv.rotation.set(0,0,0);p.piv.position.z=0;p.ma.position.set(0,0,0);p.mb.visible=false;c.busy=false;c.el.classList.toggle('aw',won.has(c.fa._fm[1]))}})}
 
  /* award detail */
+ const ADIR={'블레이드앤소울2':['이전형','Lee Jeon-Hyoung'],'건틀렛':['이전형','Lee Jeon-Hyoung'],'옥자':['봉준호','Bong Joon-ho'],'대호':['박훈정','Park Hoon-jung'],'신들의 섬 제주':['양윤호','Yang Yun-ho'],'로봇트레인':['김부경 · 총괄제작책임 이전형','Kim Bu-kyung · Executive Producer Lee Jeon-Hyoung'],'적인걸':['서극','Tsui Hark'],'박쥐':['박찬욱','Park Chan-wook'],'전우치':['최동훈','Choi Dong-hoon'],'사이보그지만 괜찮아':['박찬욱','Park Chan-wook'],'괴물':['봉준호','Bong Joon-ho']};
  const AWD={
 '블레이드앤소울2':[['2019','AEAF Awards 2019 (Animation & Effects Awards & Festival) BRONZE 수상','AEAF Awards 2019 (Animation & Effects Awards & Festival), Bronze']],
 '건틀렛':[['2018','ASIA-EU CARTOON CONNECTION - BEST MOVIE 수상','ASIA-EU Cartoon Connection, Best Movie']],
@@ -740,7 +741,7 @@ const AWK=awards.map((a,i)=>[a[2],i]);
   g.fillStyle='#ffbf24';g.fillRect(0,0,w,h);g.fillStyle='#0c1d15';g.textBaseline='top';
   g.globalAlpha=.6;g.font='400 '+z(13)+'px '+F;g.fillText(ftag(fm)+'  ·  '+(en?'Award winner':'수상작'),pad,pad);g.globalAlpha=1;
   const ts=Math.min(34,Math.max(20,w*.075))*sc;g.font='400 '+ts+'px '+F;const TL=wrap(g,tt(fm[1]),w-pad*2,2);TL.forEach((s,i)=>g.fillText(s,pad,pad+z(22)+i*ts*1.15));
-  let y=pad+z(22)+TL.length*ts*1.15+z(12);g.fillRect(pad,y,w-pad*2,1);y+=z(12);
+  let y=pad+z(22)+TL.length*ts*1.15+z(4);{const dr=ADIR[fm[1]];if(dr){g.globalAlpha=.7;g.font='400 '+z(13)+'px '+F;wrap(g,(en?'Directed by ':'감독 ')+dr[en?1:0],w-pad*2,2).forEach(l=>{g.fillText(l,pad,y);y+=z(18)});g.globalAlpha=1;y+=z(2)}}y+=z(8);g.fillRect(pad,y,w-pad*2,1);y+=z(12);
   list.forEach(a=>{g.globalAlpha=.6;g.font='400 '+z(13)+'px '+F;g.fillText(a[0],pad,y);g.globalAlpha=1;g.font='400 '+z(15)+'px '+F;
    const L=wrap(g,a[1],w-pad*2-z(52),3);L.forEach((s,i)=>g.fillText(s,pad+z(52),y-1+i*z(20)));y+=Math.max(1,L.length)*z(20)+z(8)});
   if(y>h-pad-z(14)&&sc>.6)return drawDetail(cn,w,h,fm,sc*.88);
