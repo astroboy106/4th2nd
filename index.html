@@ -343,10 +343,10 @@ html{scroll-behavior:auto}
     <div class="head">
       <div class="lbl rv" data-en="&lt;span class=&quot;sq w&quot;&gt;&lt;/span&gt;Filmography"><span class="sq w"></span>Filmography</div>
       <h2 class="rv" data-en="One film per block. &lt;span class=&quot;m&quot;&gt;Turning through 190+.&lt;/span&gt;">한 블록에 한 편. <span class="m">190편 이상을 돌려 봅니다.</span></h2>
-      <p class="lead rv" data-en="Blocks turn slowly to reveal the films we worked on. Yellow faces mark award winners.">블록이 천천히 돌며 참여 작품을 보여 줍니다. 노란 면은 수상작입니다.</p>
+      <p class="lead rv" data-en="Blocks turn slowly to reveal the films we worked on. Yellow faces mark award winners. Tap one to see the details.">블록이 천천히 돌며 참여 작품을 보여 줍니다. 노란 면은 수상작이며, 탭하면 수상 내역을 볼 수 있습니다.</p>
     </div>
     <div class="wall" id="wall" aria-label="주요 참여작"></div>
-    <div class="wnote" data-en="&lt;span&gt;&lt;span class=&quot;sq&quot;&gt;&lt;/span&gt;Award winner&lt;/span&gt;"><span><span class="sq"></span>수상작</span></div>
+    <div class="wnote" data-en="&lt;span&gt;&lt;span class=&quot;sq&quot;&gt;&lt;/span&gt;Award winner · tap for details&lt;/span&gt;"><span><span class="sq"></span>수상작 · 탭해서 자세히 보기</span></div>
   </div>
 </section>
 
@@ -693,7 +693,8 @@ const W3=(()=>{if(!window.THREE)return null;const T3=THREE;
  function drawCell(cn,w,h,fm,cls,c){const cs=COL[cls]||COL.d,g=cn.c.getContext('2d');cn.c.width=Math.round(w*DPR);cn.c.height=Math.round(h*DPR);g.setTransform(DPR,0,0,DPR,0,0);
   g.fillStyle=cs[0];g.fillRect(0,0,w,h);if(cs[2]){g.strokeStyle=cs[2];g.lineWidth=1;g.strokeRect(.5,.5,w-1,h-1)}
   const sm=c.fa.querySelector('small'),bb=c.fa.querySelector('b'),fs1=sm?parseFloat(getComputedStyle(sm).fontSize):11,fs2=bb?parseFloat(getComputedStyle(bb).fontSize):15;
-  g.fillStyle=cs[1];g.textBaseline='top';g.globalAlpha=.55;g.font='400 '+fs1+'px '+ff();g.fillText(ftag(fm),12,10);g.globalAlpha=1;
+  g.fillStyle=cs[1];g.textBaseline='top';g.globalAlpha=.55;g.font='400 '+fs1+'px '+ff();{let tg=ftag(fm);if(cls==='o'&&g.measureText(tg).width>w-24-Math.max(2,Math.round(w/60))*5-6)tg=String(fm[0]);g.fillText(tg,12,10)};g.globalAlpha=1;
+  if(cls==='o'){const u=Math.max(2,Math.round(w/60)),x0=w-12-u*5,y0=11;g.fillStyle=cs[1];g.globalAlpha=.75;[[2,0],[2,1],[0,2],[1,2],[2,2],[3,2],[4,2],[2,3],[2,4]].forEach(([a,b])=>g.fillRect(x0+a*u,y0+b*u,u,u));g.globalAlpha=1}
   g.font='400 '+fs2+'px '+ff();const L=wrap(g,tt(fm[1]),w-24,2),lh=fs2*1.25;g.textBaseline='bottom';L.forEach((s,i)=>g.fillText(s,12,h-10-(L.length-1-i)*lh));cn.t.needsUpdate=true}
  const cls=el=>(el.className.split(' ')[1]||'d');
  let CW=1,CH=1,cvR=null;const P=cells.map(c=>{const piv=new T3.Group(),A=mkCan(),B=mkCan(),ma=new T3.Mesh(PG,MT(A.t)),mb=new T3.Mesh(PG,MT(B.t));mb.visible=false;piv.add(ma,mb);S.add(piv);return{c,piv,A,B,ma,mb,w:0,h:0,x:0,y:0}});
@@ -717,9 +718,21 @@ const W3=(()=>{if(!window.THREE)return null;const T3=THREE;
    p.piv.rotation.set(0,0,0);p.piv.position.z=0;p.ma.position.set(0,0,0);p.mb.visible=false;c.busy=false;c.el.classList.toggle('aw',won.has(c.fa._fm[1]))}})}
 
  /* award detail */
- const AWK=awards.map((a,i)=>[a[2],i]);
+ const AWD={
+'블레이드앤소울2':[['2019','AEAF Awards 2019 (Animation & Effects Awards & Festival) BRONZE 수상','AEAF Awards 2019 (Animation & Effects Awards & Festival), Bronze']],
+'건틀렛':[['2018','ASIA-EU CARTOON CONNECTION - BEST MOVIE 수상','ASIA-EU Cartoon Connection, Best Movie']],
+'옥자':[['2018','The 90th OSCARS : Best Visual Effects Bake-off 10 Nomination','The 90th Oscars: Best Visual Effects Bake-off 10 Nomination']],
+'대호':[['2017',"SIGGRAPH ASIA : 'Computer Animation Festival' Official Selection","SIGGRAPH Asia: 'Computer Animation Festival' Official Selection"],['2016','53rd DaeJong Film Awards : Best Visual Effects','53rd Grand Bell Awards: Best Visual Effects'],['2016','제21회 한국 춘사영화제 최고기술상','21st Chunsa Film Art Awards: Best Technical Achievement']],
+'신들의 섬 제주':[['2012','한국 문화부장관상',"Korea Minister of Culture's Award"]],
+'로봇트레인':[['2012','Korea Content Award : Best VFX Award','Korea Content Award: Best VFX Award']],
+'적인걸':[['2010','The 47th Taipei Golden Horse Awards : Best Visual Effects','The 47th Taipei Golden Horse Awards: Best Visual Effects']],
+'박쥐':[['2010','The 4th Asian Film Awards : Best Visual Effects','The 4th Asian Film Awards: Best Visual Effects']],
+'전우치':[['2010','여수국제SFX콩그레스어워드 최우수시각효과상','Yeosu International SFX Congress Awards: Best Visual Effects']],
+'사이보그지만 괜찮아':[['2007','The 17th Malaga International Week of Fantastic Cinema : Best Visual Effects','The 17th Málaga International Week of Fantastic Cinema: Best Visual Effects']],
+'괴물':[['2006','제43회 한국 영화 대종상 영화제 시각효과상','43rd Grand Bell Awards: Best Visual Effects'],['2006','제27회 한국 청룡영화제 시각효과상','27th Blue Dragon Film Awards: Best Visual Effects']]};
+const AWK=awards.map((a,i)=>[a[2],i]);
  function drawDetail(cn,w,h,fm,sc=1){const g=cn.c.getContext('2d');cn.c.width=Math.round(w*DPR);cn.c.height=Math.round(h*DPR);g.setTransform(DPR,0,0,DPR,0,0);
-  const en=LANG==='en',A=en?AEN:awards,list=AWK.filter(([f])=>f===fm[1]).map(([,i])=>A[i]),pad=Math.max(14,Math.min(26,w*.06))*sc,F=ff(),z=v=>v*sc;
+  const en=LANG==='en',A=en?AEN:awards,list=(AWD[fm[1]]||AWK.filter(([f])=>f===fm[1]).map(([,i])=>[A[i][0],A[i][1],A[i][1]])).map(a=>[a[0],en?a[2]:a[1]]),pad=Math.max(14,Math.min(26,w*.06))*sc,F=ff(),z=v=>v*sc;
   g.fillStyle='#ffbf24';g.fillRect(0,0,w,h);g.fillStyle='#0c1d15';g.textBaseline='top';
   g.globalAlpha=.6;g.font='400 '+z(13)+'px '+F;g.fillText(ftag(fm)+'  ·  '+(en?'Award winner':'수상작'),pad,pad);g.globalAlpha=1;
   const ts=Math.min(34,Math.max(20,w*.075))*sc;g.font='400 '+ts+'px '+F;const TL=wrap(g,tt(fm[1]),w-pad*2,2);TL.forEach((s,i)=>g.fillText(s,pad,pad+z(22)+i*ts*1.15));
