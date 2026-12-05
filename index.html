@@ -656,16 +656,23 @@ const ftag=fm=>{const t=(LANG==='en'?{f:'Film',a:'Animation',c:'Cinematic',3:'3D
 const fill=(el,fm,ci,nx)=>{el.className='fc '+(won.has(fm[1])?'o':['d','l','d','b'][ci%4])+(nx?' nx':'');el._fm=fm;el._ci=ci;el.innerHTML='<small>'+esc(ftag(fm))+'</small><b>'+esc(tt(fm[1]))+'</b>'};
 wall.innerHTML=Array.from({length:CELLS},()=>'<div class="cell"><div class="pr"><div class="fc"></div><div class="fc nx"></div></div></div>').join('');
 const cells=[...wall.querySelectorAll('.cell')].map((el,i)=>{const pr=el.firstChild,[fa,fb]=pr.children;fill(fa,pick(),i);fa.style.transform='translateZ(0)';return{el,pr,fa,fb,i,n:i,busy:false}});
+/* keep at least 2 award cubes visible */
+const WF=films.filter(f=>won.has(f[1]));let wp=0;
+const efm=o=>o.busy&&o.fb._fm?o.fb._fm:o.fa._fm;
+const visW=x=>cells.filter(o=>o!==x&&o.el.offsetParent&&efm(o)&&won.has(efm(o)[1]));
+const pickW=ex=>{const on=new Set(ex.map(o=>efm(o)[1]));for(let k=0;k<WF.length;k++){const f=WF[(wp+k)%WF.length];if(!on.has(f[1])){wp=(wp+k+1)%WF.length;return f}}return WF[wp++%WF.length]};
+const pickFor=c=>{const v=visW(c);return v.length<2?pickW(v):pick()};
+{const vis=cells.filter(o=>o.el.offsetParent);let v=visW(null);for(const o of vis){if(v.length>=2)break;if(!won.has(o.fa._fm[1])){fill(o.fa,pickW(v),o.i);v=visW(null)}}}
 L10N.push(()=>cells.forEach(c=>{if(c.fa._fm)fill(c.fa,c.fa._fm,c.fa._ci)}));
 const PLACE=['rotateX(90deg)','rotateX(-90deg)','rotateY(90deg)','rotateY(-90deg)'],TO=['rotateX(-90deg)','rotateX(90deg)','rotateY(-90deg)','rotateY(90deg)'];
 function turn(c){if(c.busy||!c.el.offsetParent)return;c.busy=true;
  const dir=Math.floor(Math.random()*4),d=(dir<2?c.el.offsetHeight:c.el.offsetWidth)/2;
- fill(c.fb,pick(),++c.n);
+ fill(c.fb,pickFor(c),++c.n);
  c.pr.style.transition='none';c.pr.style.transform='translateZ('+(-d)+'px)';
  c.fa.style.transform='translateZ('+d+'px)';c.fb.style.transform=PLACE[dir]+' translateZ('+d+'px)';c.fb.style.visibility='visible';
  void c.pr.offsetWidth;
  c.pr.style.transition='transform 1.8s cubic-bezier(.65,0,.35,1)';c.pr.style.transform='translateZ('+(-d)+'px) '+TO[dir];
- setTimeout(()=>{c.fa.className=c.fb.className.replace(' nx','');c.fa.innerHTML=c.fb.innerHTML;c.pr.style.transition='none';c.pr.style.transform='none';
+ setTimeout(()=>{c.fa.className=c.fb.className.replace(' nx','');c.fa.innerHTML=c.fb.innerHTML;c.fa._fm=c.fb._fm;c.fa._ci=c.fb._ci;c.pr.style.transition='none';c.pr.style.transform='none';
   c.fa.style.transform='translateZ(0)';c.fb.style.visibility='hidden';c.busy=false},1850)}
 let wallVis=false;new IntersectionObserver(es=>{wallVis=es[0].isIntersecting}).observe(wall);
 /* film wall 3D (three.js) */
@@ -704,7 +711,7 @@ const W3=(()=>{if(!window.THREE)return null;const T3=THREE;
  let dirty=1,anim=[];
  const eio3=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  function turn3(c){const p=P[c.i];if(c.busy||!c.el.offsetParent||(OP&&OP.p===p))return;c.busy=true;
-  fill(c.fb,pick(),++c.n);drawCell(p.B,p.w,p.h,c.fb._fm,cls(c.fb),c);
+  fill(c.fb,pickFor(c),++c.n);drawCell(p.B,p.w,p.h,c.fb._fm,cls(c.fb),c);
   const dir=Math.floor(Math.random()*4),d=(dir<2?p.h:p.w)/2;
   p.piv.position.z=-d;p.ma.position.set(0,0,d);p.mb.visible=true;
   const cfg=[[[-Math.PI/2,0],[0,d,0],['x',Math.PI/2]],[[Math.PI/2,0],[0,-d,0],['x',-Math.PI/2]],[[0,Math.PI/2],[d,0,0],['y',-Math.PI/2]],[[0,-Math.PI/2],[-d,0,0],['y',Math.PI/2]]][dir];
